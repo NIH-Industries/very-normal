@@ -18,6 +18,7 @@ usage: very-normal                  a guided session: layout, warm-up, practice
        very-normal dashboard        the whole plan: where you are, roughly how long is left
        very-normal status           what the coach thinks of your practice today
        very-normal next             the keyboard edits for the next stage, and where to make them
+       very-normal next --write     put the next stage's keys into your layout.txt
        very-normal check            read your keyboard's layout and compare it with your stage
        very-normal stage <n>        set the stage you're practising (0-9)
        very-normal baseline <wpm>   type in a baseline instead of recording one
@@ -130,6 +131,32 @@ fn main() -> Result<()> {
             for line in report::next_stage(p.stage, &keyboard::configured().place()) {
                 println!("{line}");
             }
+        }
+        ["next", "--write"] => {
+            let p = Progress::load(&path)?;
+            if p.stage >= layout::last() {
+                println!("You're on the last stage. Nothing left to write.");
+                return Ok(());
+            }
+            let next = p.stage + 1;
+            let kb = keyboard::configured();
+            let changed = kb.write_stage(next)?;
+            if changed == 0 {
+                println!("{} already has stage {next}'s keys.", kb.place());
+                return Ok(());
+            }
+            println!(
+                "Wrote stage {next}, {}, into {} ({changed} keys):",
+                layout::name(next),
+                kb.place()
+            );
+            for e in report::edits(next) {
+                println!("  {e}");
+            }
+            println!(
+                "Flash it, and if your layout is in git, commit it and tag it stage-{next}. You're still practising stage {}: the gate moves you on.",
+                p.stage
+            );
         }
         ["check"] => {
             let p = Progress::load(&path)?;

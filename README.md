@@ -132,6 +132,7 @@ very-normal                  # a guided session: the layout, a warm-up, then pra
 very-normal dashboard        # the whole plan: where you are and roughly how long is left
 very-normal status           # what the coach thinks of your practice today
 very-normal next             # the keyboard edits for the next stage, and where to make them
+very-normal next --write     # put the next stage's keys into your layout.txt
 very-normal check            # read your keyboard's layout and compare it with your stage
 very-normal plan             # which plan you're on, and its stages
 very-normal make-plan        # make a layout and plan from your own typing
@@ -347,7 +348,11 @@ layer main
 Each layer is four rows of twelve keys and a row of four thumb keys. The
 first layer is the main one, `s+ctl` is S with Ctrl on hold, and a layer
 called `mirror` is checked as the mirror layer. `next` says which keys to
-change in it and `check` reads it back. [voyager-keymap](https://github.com/markryall/voyager-keymap)
+change in it, `next --write` changes them (one character for another, so
+holds stay on their keys and the columns stay lined up), and `check` reads it
+back. Writing doesn't move you on a stage; the gate does that. Keep the file
+in git and tag each stage, and the tags are your own series of layouts, like
+[keyboard-layout](https://github.com/markryall/keyboard-layout)'s. [voyager-keymap](https://github.com/markryall/voyager-keymap)
 turns a `layout.txt` into QMK firmware for a Voyager.
 
 **A ZSA board edited in Oryx**: `oryx_layout = "abc12"` in your plan (the id

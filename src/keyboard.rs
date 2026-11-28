@@ -84,6 +84,21 @@ impl Keyboard {
         }
     }
 
+    /// Puts a stage's keys into your layout. Only a layout.txt can be
+    /// written; Oryx's edits are made in Oryx. Returns how many keys changed.
+    pub fn write_stage(&self, stage: usize) -> Result<usize> {
+        match self {
+            Keyboard::File(path) => layout_file::write_stage(path, stage),
+            Keyboard::Oryx(_) => bail!(
+                "very-normal can't change an Oryx layout: make the edits there ({})",
+                self.place()
+            ),
+            Keyboard::Unset => bail!(
+                "no layout.txt to write: set layout_file in your plan, or $VERY_NORMAL_LAYOUT"
+            ),
+        }
+    }
+
     /// Opens the file or page where you make the edits.
     pub fn open(&self) -> Result<String> {
         if *self == Keyboard::Unset {
