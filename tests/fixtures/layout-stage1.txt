@@ -1,4 +1,13 @@
-# My Voyager layout. `make` turns this into keymap.c; see README.md.
+# My Voyager layout, built into firmware by https://github.com/markryall/voyager-keymap.
+
+# Settings go into config.h: `setting NAME VALUE`, or `setting NAME` for a flag.
+setting SERIAL_NUMBER "Xx6pM/v6lKrl"
+# Home row mods only hold with a key on the other hand (thumbs exempt), and
+# while typing fast they're always letters: no Cmd-A from rolling "ta".
+setting CHORDAL_HOLD
+setting FLOW_TAP_TERM 150
+# Held past the tapping term and let go with no other key: still the letter.
+setting RETRO_TAPPING
 
 # Colours: a short name for the lights grids, then QMK HSV (hue, saturation,
 # value, each 0-255) or a #hex. The comment is the name ZSA's Oryx gives it.
@@ -17,10 +26,10 @@ color violet     = 208 156 143   # Dull Violet #82378F
 
 layer main
   tab>numbers q   w     l     r      f             y        u      i     o     p  bspc
-  esc         a   s+ctl d+alt t+gui  g             h        j+gui  k+alt e+ctl ;  '
+  esc         a   s+ctl d+opt t+cmd  g             h        j+cmd  k+opt e+ctl ;  '
   shift       z   x     c     v      b             n        m      ,     .     /  enter
-  @mirror     ctl alt   gui   @lower _             _        @upper left  down  up right
-                              spc    gui>numbers   bspc>vim enter
+  @mirror     ctl opt   cmd   @lower _             _        @upper left  down  up right
+                              spc    cmd>numbers   bspc>vim enter
 
 layer lower
   ~ ! @ # $ %   ^ &    * (    )    _

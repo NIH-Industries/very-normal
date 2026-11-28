@@ -339,14 +339,15 @@ layout_file = "~/keyboard/layout.txt"
 ```
 layer main
   tab>numbers q   w     l     r      f             y        u      i     o     p  bspc
-  esc         a   s+ctl d+alt t+gui  g             h        j+gui  k+alt e+ctl ;  '
+  esc         a   s+ctl d+opt t+cmd  g             h        j+cmd  k+opt e+ctl ;  '
   shift       z   x     c     v      b             n        m      ,     .     /  enter
-  @mirror     ctl alt   gui   @lower _             _        @upper left  down  up right
-                              spc    gui>numbers   bspc>vim enter
+  @mirror     ctl opt   cmd   @lower _             _        @upper left  down  up right
+                              spc    cmd>numbers   bspc>vim enter
 ```
 
 Each layer is four rows of twelve keys and a row of four thumb keys. The
-first layer is the main one, `s+ctl` is S with Ctrl on hold, and a layer
+first layer is the main one, `s+ctl` is S with Ctrl on hold (`cmd` and `opt`
+are Cmd and Option, also written `gui` and `alt`), and a layer
 called `mirror` is checked as the mirror layer. `next` says which keys to
 change in it, `next --write` changes them (one character for another, so
 holds stay on their keys and the columns stay lined up), and `check` reads it

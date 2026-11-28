@@ -4,7 +4,8 @@
 //! four thumb keys, as https://github.com/markryall/voyager-keymap builds
 //! firmware from. The first layer is the main one, and a layer called
 //! `mirror` is the mirror layer. A key is a character (`a`, `;`), maybe with
-//! a hold: `s+ctl` holds Ctrl, `tab>numbers` holds a layer. `setting` lines
+//! a hold: `s+ctl` holds Ctrl (`cmd` and `opt` are the Mac names for `gui`
+//! and `alt`), `tab>numbers` holds a layer. `setting` lines
 //! are for the firmware, and `color` lines and `lights` blocks are about
 //! LEDs, so they're skipped here.
 //!
@@ -222,8 +223,8 @@ fn hold(keys: &[String], at: usize) -> String {
     };
     let code = match m {
         "ctl" => "CTRL",
-        "alt" => "ALT",
-        "gui" => "GUI",
+        "alt" | "opt" => "ALT",
+        "gui" | "cmd" => "GUI",
         "shift" => "SHIFT",
         _ => return String::new(),
     };
@@ -231,7 +232,7 @@ fn hold(keys: &[String], at: usize) -> String {
 }
 
 fn is_mod(m: &str) -> bool {
-    matches!(m, "ctl" | "alt" | "gui" | "shift")
+    matches!(m, "ctl" | "alt" | "opt" | "gui" | "cmd" | "shift")
 }
 
 #[cfg(test)]
@@ -288,13 +289,15 @@ mod tests {
 
     #[test]
     fn holds_take_their_side_from_the_board_unless_named() {
-        let keys: Vec<String> = ["a+ctl", "b+rgui", "c>nav", "d"]
+        let keys: Vec<String> = ["a+ctl", "b+rgui", "c>nav", "d", "e+cmd", "f+ropt"]
             .iter()
             .map(|s| s.to_string())
             .collect();
         assert_eq!(hold(&keys, 0), "LEFT_CTRL");
         assert_eq!(hold(&keys, 1), "RIGHT_GUI");
         assert_eq!(hold(&keys, 2), "");
+        assert_eq!(hold(&keys, 4), "LEFT_GUI");
+        assert_eq!(hold(&keys, 5), "RIGHT_ALT");
         assert_eq!(character(&keys[2]), 'c');
     }
 
@@ -324,8 +327,8 @@ mod tests {
             assert_eq!(x.len(), y.len(), "{x}\n{y}");
         }
         assert!(
-            after.contains("k+alt") || after.contains("o+alt"),
-            "{after}"
+            after.contains("o+opt"),
+            "the alt hold stays on its key: {after}"
         );
     }
 
