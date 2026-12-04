@@ -128,7 +128,7 @@ if [[ -x mac/build ]]; then
   mac_zip=$(ls tmp/mac/release/*-"$version".zip)
   files="$files"$'\n'"$mac_zip"
   if [[ -f mac/cask.rb ]]; then
-    cask="$distrib/$(sed -n 's/^cask "\(.*\)" do$/\1/p' mac/cask.rb).rb"
+    cask="tmp/mac/release/$(sed -n 's/^cask "\(.*\)" do$/\1/p' mac/cask.rb).rb"
     sha=$(shasum -a 256 "$mac_zip" | cut -d' ' -f1)
     sed -e "s/^  version \".*\"$/  version \"$version\"/" \
       -e "s/^  sha256 \".*\"$/  sha256 \"$sha\"/" mac/cask.rb >"$cask"
