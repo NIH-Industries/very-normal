@@ -5,9 +5,9 @@
 //! firmware from. The first layer is the main one, and a layer called
 //! `mirror` is the mirror layer. A key is a character (`a`, `;`), maybe with
 //! a hold: `s+ctl` holds Ctrl (`cmd` and `opt` are the Mac names for `gui`
-//! and `alt`), `tab>numbers` holds a layer. `setting` lines
-//! are for the firmware, and `color` lines and `lights` blocks are about
-//! LEDs, so they're skipped here.
+//! and `alt`), `tab>numbers` holds a layer. `setting`, `keyboard`,
+//! `module`, `rule` and `combo` lines are for the firmware, and `color` lines
+//! and `lights` blocks are about LEDs, so they're skipped here.
 //!
 //! [`write_stage`] puts a stage's letters into the file, one character for
 //! another, so holds stay on their keys and the columns stay lined up.
@@ -99,7 +99,7 @@ fn layers(text: &str) -> Result<Vec<Layer>> {
         let words: Vec<&str> = line.split_whitespace().collect();
         i += 1;
         match words[0] {
-            "color" | "setting" => {}
+            "color" | "setting" | "keyboard" | "module" | "rule" | "combo" => {}
             "layer" | "lights" => {
                 let mut keys = Vec::new();
                 let mut at = Vec::new();
@@ -127,7 +127,7 @@ fn layers(text: &str) -> Result<Vec<Layer>> {
                 }
             }
             other => {
-                bail!("line {n}: expected `setting`, `color`, `layer` or `lights`, got {other:?}")
+                bail!("line {n}: expected `layer`, `lights` or a firmware line, got {other:?}")
             }
         }
     }
@@ -351,7 +351,8 @@ mod tests {
     #[test]
     fn firmware_settings_are_skipped() {
         let text = format!(
-            "setting CHORDAL_HOLD\nsetting FLOW_TAP_TERM 150\n{}",
+            "setting CHORDAL_HOLD\nsetting FLOW_TAP_TERM 150\nkeyboard wireless_voyager\n\
+             module navigator_trackball\nrule MOUSEKEY_ENABLE yes\ncombo caps = '+shift bspc+shift\n{}",
             fixture()
         );
         assert_eq!(parse(&text, "x").unwrap().stage(), Some(1));

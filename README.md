@@ -354,7 +354,9 @@ holds stay on their keys and the columns stay lined up), and `check` reads it
 back. Writing doesn't move you on a stage; the gate does that. Keep the file
 in git and tag each stage, and the tags are your own series of layouts, like
 [keyboard-layout](https://github.com/markryall/keyboard-layout)'s. [voyager-keymap](https://github.com/markryall/voyager-keymap)
-turns a `layout.txt` into QMK firmware for a Voyager.
+turns a `layout.txt` into QMK firmware for a Voyager, wired or wireless, with
+a Navigator trackball or trackpad; its `keyboard`, `module`, `rule`, `combo`
+and `setting` lines are for the firmware, and very-normal skips them.
 
 **A ZSA board edited in Oryx**: `oryx_layout = "abc12"` in your plan (the id
 from the layout's link, which must be public). `next` links to the layout and
